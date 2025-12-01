@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-app-green
+  namespace: smart-blue-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smart-app
+      version: green
+  template:
+    metadata:
+      labels:
+         app: smart-app
+         version: green
+    spec:
+      containers:
+         - name: smart-app
+           image: [DOCKERHUB_USER]/smart-blue-green:PLACEHOLDER_TO_REPLACE_WITH_IMAGE
+           ports:
+             - containerPort: 3000
+           env:
+             - name: APP_VERSION
+               value: "green"
